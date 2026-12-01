@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Lista de Compras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🍳</span>
+        <span class="logo-text">Receitas da Gabi</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="lista-compras.html" class="nav-link active">🛒 Lista de Compras</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">🛒 Minha Lista de Compras</h1>
+    <p class="page-subtitle">Ingredientes salvos das receitas que você escolheu</p>
+
+    <div id="shoppingList" class="shopping-list"></div>
+    <p id="emptyList" class="no-results" style="display:none;">Sua lista está vazia. Adicione ingredientes das receitas!</p>
+
+    <div class="list-actions">
+      <button id="clearList" class="btn btn-secondary">Limpar lista</button>
+      <button id="printList" class="btn btn-primary">🖨️ Imprimir</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Receitas da Gabi · Feito com ❤️</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const list = JSON.parse(localStorage.getItem('shoppingList') || '[]');
+    const container = document.getElementById('shoppingList');
+    const empty = document.getElementById('emptyList');
+
+    if (list.length === 0) {
+      empty.style.display = 'block';
+    } else {
+      list.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'shopping-item';
+        div.innerHTML = `
+          <label class="shopping-check">
+            <input type="checkbox" onchange="this.parentElement.classList.toggle('checked')">
+            <span>${item.quantidade} ${item.unidade} de ${item.nome}</span>
+          </label>
+          <button class="remove-btn" onclick="removeItem(${i})">×</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function removeItem(i) {
+      list.splice(i, 1);
+      localStorage.setItem('shoppingList', JSON.stringify(list));
+      location.reload();
+    }
+
+    document.getElementById('clearList').onclick = () => {
+      if (confirm('Limpar toda a lista?')) {
+        localStorage.removeItem('shoppingList');
+        location.reload();
+      }
+    };
+
+    document.getElementById('printList').onclick = () => window.print();
+  </script>
+</body>
+</html>
