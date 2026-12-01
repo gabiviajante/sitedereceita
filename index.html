@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receitas da Gabi - Delícias feitas em casa</title>
+  <meta name="description" content="Receitas práticas e deliciosas com vídeo passo a passo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🍳</span>
+        <span class="logo-text">Receitas da Gabi</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link active">Início</a>
+        <a href="lista-compras.html" class="nav-link">🛒 Lista de Compras</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">Receitas feitas com carinho</h1>
+      <p class="hero-subtitle">Práticas, deliciosas e com vídeo passo a passo</p>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Busque por nome ou ingrediente (ex: frango, chocolate...)">
+      </div>
+    </div>
+  </section>
+
+  <section class="filters container">
+    <button class="filter-btn active" data-filter="todas">Todas</button>
+    <button class="filter-btn" data-filter="almoço">Almoço</button>
+    <button class="filter-btn" data-filter="sobremesa">Sobremesa</button>
+    <button class="filter-btn" data-filter="fit">Fit</button>
+    <button class="filter-btn" data-filter="rapido">Rápidas</button>
+  </section>
+
+  <main class="container">
+    <div id="recipesGrid" class="recipes-grid"></div>
+    <p id="noResults" class="no-results" style="display:none;">Nenhuma receita encontrada 😢</p>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Receitas da Gabi · Feito com ❤️</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
