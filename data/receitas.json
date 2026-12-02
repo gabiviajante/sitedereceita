@@ -1,0 +1,63 @@
+[
+  {
+    "id": "bolo-de-cenoura",
+    "titulo": "Bolo de Cenoura da Vovó",
+    "foto": "img/bolo-cenoura.jpg",
+    "categoria": "sobremesa",
+    "tags": ["facil", "classico"],
+    "tempo": "50 min",
+    "rendimento": 8,
+    "dificuldade": "fácil",
+    "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "descricao": "Um bolo fofinho e clássico, com cobertura de chocolate cremosa. Perfeito para o café da tarde.",
+    "ingredientes": [
+      { "nome": "cenoura", "quantidade": 3, "unidade": "unidades" },
+      { "nome": "óleo", "quantidade": 1, "unidade": "xícara" },
+      { "nome": "ovos", "quantidade": 4, "unidade": "unidades" },
+      { "nome": "açúcar", "quantidade": 2, "unidade": "xícaras" },
+      { "nome": "farinha de trigo", "quantidade": 2.5, "unidade": "xícaras" },
+      { "nome": "fermento em pó", "quantidade": 1, "unidade": "colher de sopa" }
+    ],
+    "passos": [
+      "Bata no liquidificador as cenouras, o óleo e os ovos até ficar homogêneo.",
+      "Em uma tigela grande, misture a farinha e o açúcar.",
+      "Junte a mistura do liquidificador aos secos e mexa bem.",
+      "Adicione o fermento e misture delicadamente.",
+      "Despeje em uma forma untada e asse por 40 minutos a 180°C.",
+      "Para a cobertura: derreta chocolate com creme de leite e despeje por cima."
+    ],
+    "materiais": [
+      { "nome": "Liquidificador Philco Pro", "link": "https://amzn.to/exemplo-liquidificador" },
+      { "nome": "Forma retangular 25cm", "link": "https://amzn.to/exemplo-forma" }
+    ]
+  },
+  {
+    "id": "frango-grelhado-limao",
+    "titulo": "Frango Grelhado ao Limão",
+    "foto": "img/frango-limao.jpg",
+    "categoria": "almoço",
+    "tags": ["fit", "rapido", "sem-gluten"],
+    "tempo": "25 min",
+    "rendimento": 4,
+    "dificuldade": "fácil",
+    "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "descricao": "Frango suculento com um toque cítrico refrescante. Prático e saudável.",
+    "ingredientes": [
+      { "nome": "peito de frango", "quantidade": 4, "unidade": "unidades" },
+      { "nome": "limão", "quantidade": 2, "unidade": "unidades" },
+      { "nome": "alho", "quantidade": 3, "unidade": "dentes" },
+      { "nome": "azeite", "quantidade": 2, "unidade": "colheres de sopa" },
+      { "nome": "sal", "quantidade": 1, "unidade": "colher de chá" }
+    ],
+    "passos": [
+      "Tempere o frango com alho amassado, suco de 1 limão, sal e pimenta.",
+      "Deixe marinar por 15 minutos.",
+      "Aqueça uma frigideira com azeite em fogo médio-alto.",
+      "Grelhe o frango por 5-6 minutos de cada lado até dourar.",
+      "Finalize com suco do segundo limão e sirva."
+    ],
+    "materiais": [
+      { "nome": "Frigideira antiaderente Tramontina", "link": "https://amzn.to/exemplo-frigideira" }
+    ]
+  }
+]
