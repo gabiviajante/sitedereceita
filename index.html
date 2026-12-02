@@ -1,58 +1,815 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Receitas da Gabi - Delícias feitas em casa</title>
-  <meta name="description" content="Receitas práticas e deliciosas com vídeo passo a passo.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<head><script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tem lugar na mesa — Caderno de receitas caseiras</title>
+<style>
+  :root{
+    --creme:#FBF6EE;
+    --paper:#FFFDF8;
+    --terracota:#C46A4A;
+    --terracota-escuro:#A8553A;
+    --sabia:#7E8B62;
+    --madeira:#8B5E3C;
+    --texto:#3E3A36;
+    --texto-suave:#6E675E;
+    --linha:#E8DFD0;
+    --dourado:#C9965B;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--creme);
+    color:var(--texto);
+    font-family:"Segoe UI", Tahoma, Helvetica, Arial, sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,.serif{
+    font-family:Georgia, "Times New Roman", serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:#2F2A24;
+  }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 20px; }
+  
+  /* HEADER */
+  header{
+    background:var(--paper);
+    border-bottom:1px solid var(--linha);
+    position:sticky; top:0; z-index:50;
+    box-shadow:0 2px 10px rgba(0,0,0,0.03);
+  }
+  .header-top{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 0; flex-wrap:wrap; gap:10px;
+  }
+  .logo{
+    font-family:Georgia, serif; font-size:1.5rem; color:var(--terracota-escuro);
+    letter-spacing:-0.02em; line-height:1.1;
+  }
+  .logo small{
+    display:block; font-size:0.7rem; color:var(--texto-suave);
+    font-style:italic; font-weight:400; letter-spacing:0.02em;
+  }
+  nav{ display:flex; gap:22px; flex-wrap:wrap; }
+  nav a{
+    text-decoration:none; color:var(--texto); font-size:0.9rem;
+    font-weight:500; position:relative; padding:4px 0;
+  }
+  nav a:hover{ color:var(--terracota); }
+  nav a.active{ color:var(--terracota); }
+  nav a.active::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:100%;
+    height:2px; background:var(--terracota); border-radius:2px;
+  }
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(180deg, #FFFDF8 0%, var(--creme) 100%);
+    padding:56px 0 48px;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(126,139,98,0.12); color:var(--sabia);
+    font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase;
+    padding:6px 14px; border-radius:999px; margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2rem, 4.5vw, 3.1rem); line-height:1.12; margin:0 0 20px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--terracota); }
+  .hero p{
+    color:var(--texto-suave); font-size:1.05rem; max-width:520px; margin:0 0 26px;
+  }
+  .hero p .versiculo{
+    display:block; margin-top:12px; font-style:italic; color:var(--madeira);
+    border-left:3px solid var(--dourado); padding-left:14px; font-size:0.95rem;
+  }
+  .hero-buttons{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    padding:12px 24px; border-radius:999px; font-weight:600; font-size:0.9rem;
+    transition:all 0.2s ease; border:none; cursor:pointer;
+  }
+  .btn-primario{ background:var(--terracota); color:#fff; }
+  .btn-primario:hover{ background:var(--terracota-escuro); transform:translateY(-1px); }
+  .btn-secundario{ background:transparent; color:var(--terracota); border:2px solid var(--terracota); }
+  .btn-secundario:hover{ background:rgba(196,106,74,0.06); }
+  .hero-photo{
+    background:linear-gradient(145deg, #EAD5BB 0%, #D9B894 45%, #C9E0D8 100%);
+    border-radius:24px 24px 42px 24px; min-height:300px; display:flex;
+    align-items:center; justify-content:center; position:relative; overflow:hidden;
+  }
+  .hero-photo svg{ opacity:0.85; }
+
+  /* BARRA DE BUSCA */
+  .busca{
+    margin-top:40px; background:var(--paper); border:1px solid var(--linha);
+    border-radius:16px; padding:16px 20px; box-shadow:0 8px 24px rgba(0,0,0,0.04);
+  }
+  .busca input{
+    width:100%; border:none; outline:none; font-size:1rem; padding:8px 0;
+    background:transparent; color:var(--texto);
+  }
+  .busca .chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .chip{
+    font-size:0.78rem; background:var(--creme); border:1px solid var(--linha);
+    padding:5px 12px; border-radius:999px; cursor:pointer; color:var(--texto-suave);
+    transition:all 0.2s;
+  }
+  .chip:hover{ background:var(--terracota); color:#fff; border-color:var(--terracota); }
+
+  /* SEÇÕES */
+  section{ padding:44px 0; }
+  .section-title{ font-size:1.8rem; margin:0 0 6px; }
+  .section-sub{ color:var(--texto-suave); margin:0 0 30px; }
+
+  .grid-categorias{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:16px;
+  }
+  @media(max-width:760px){ .grid-categorias{ grid-template-columns:repeat(2,1fr); } }
+  .categoria{
+    background:var(--paper); border:1px solid var(--linha); border-radius:16px;
+    padding:22px 18px; text-align:center; text-decoration:none; color:var(--texto);
+    transition:all 0.25s ease;
+  }
+  .categoria:hover{ border-color:var(--terracota); transform:translateY(-3px); box-shadow:0 12px 24px rgba(0,0,0,0.07); }
+  .categoria .icone{ font-size:2rem; margin-bottom:10px; }
+  .categoria h3{ margin:0 0 4px; font-size:1.1rem; }
+  .categoria span{ font-size:0.8rem; color:var(--sabia); font-weight:600; }
+
+  .grid-receitas{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  @media(max-width:760px){ .grid-receitas{ grid-template-columns:1fr; } }
+  .card-receita{
+    background:var(--paper); border:1px solid var(--linha); border-radius:20px;
+    overflow:hidden; text-decoration:none; color:var(--texto);
+    transition:all 0.25s ease; display:flex; flex-direction:column;
+  }
+  .card-receita:hover{ transform:translateY(-4px); border-color:var(--dourado); box-shadow:0 16px 32px rgba(0,0,0,0.08); }
+  .card-foto{
+    height:150px; background:linear-gradient(135deg, #EAD5BB, #DDBE97);
+    display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.9);
+    font-size:2.4rem;
+  }
+  .card-body{ padding:18px 20px 20px; display:flex; flex-direction:column; flex:1; }
+  .card-categoria{ font-size:0.72rem; color:var(--sabia); text-transform:uppercase; letter-spacing:0.06em; margin:0 0 6px; }
+  .card-titulo{ font-size:1.25rem; margin:0 0 8px; }
+  .card-desc{ color:var(--texto-suave); font-size:0.88rem; margin:0 0 14px; flex:1; }
+  .card-meta{ display:flex; gap:16px; font-size:0.78rem; color:var(--texto-suave); border-top:1px solid var(--linha); padding-top:12px; }
+  .card-meta span{ display:flex; align-items:center; gap:4px; }
+
+  .grid-mini{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  @media(max-width:760px){ .grid-mini{ grid-template-columns:1fr; } }
+  .mini-card{
+    background:var(--paper); border:1px solid var(--linha); border-radius:16px;
+    padding:14px 16px; display:flex; gap:12px; align-items:center;
+    text-decoration:none; color:var(--texto); transition:all 0.2s;
+  }
+  .mini-card:hover{ border-color:var(--terracota); }
+  .mini-icon{
+    width:44px; height:44px; border-radius:12px; background:var(--creme);
+    display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;
+  }
+  .mini-card b{ display:block; font-size:0.95rem; }
+  .mini-card small{ color:var(--texto-suave); font-size:0.78rem; }
+
+  /* RECEITA DO DIA */
+  .receita-dia{
+    background:var(--terracota); color:#FFF9F4; border-radius:28px; padding:38px 40px;
+    display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center;
+  }
+  @media(max-width:760px){ .receita-dia{ grid-template-columns:1fr; padding:28px 22px; } }
+  .receita-dia h2{ color:#fff; font-size:2rem; margin:0 0 10px; }
+  .receita-dia p{ color:rgba(255,255,255,0.88); font-size:0.95rem; margin:0 0 18px; }
+  .receita-dia .meta{ display:flex; gap:16px; font-size:0.82rem; margin-bottom:20px; flex-wrap:wrap; }
+  .receita-dia .meta span{ background:rgba(255,255,255,0.15); padding:5px 12px; border-radius:999px; }
+  .btn-claro{ background:#fff; color:var(--terracota); }
+  .btn-claro:hover{ background:var(--creme); }
+  .receita-dia .foto{
+    background:linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+    border-radius:20px; min-height:200px; display:flex; align-items:center; justify-content:center;
+    font-size:3rem;
+  }
+
+  /* NEWSLETTER */
+  .newsletter{
+    background:var(--sabia); border-radius:28px; padding:40px;
+    text-align:center; color:#fff;
+  }
+  .newsletter h2{ color:#fff; font-size:1.8rem; margin:0 0 8px; }
+  .newsletter p{ color:rgba(255,255,255,0.86); margin:0 auto 22px; max-width:500px; font-size:0.95rem; }
+  .newsletter form{ display:flex; gap:10px; max-width:420px; margin:0 auto; flex-wrap:wrap; }
+  .newsletter input{
+    flex:1; min-width:200px; border:none; outline:none; padding:13px 18px;
+    border-radius:999px; font-size:0.9rem;
+  }
+  .newsletter button{
+    background:#2F2A24; color:#fff; border:none; padding:13px 24px;
+    border-radius:999px; cursor:pointer; font-weight:600; transition:0.2s;
+  }
+  .newsletter button:hover{ background:var(--terracota); }
+
+  /* FOOTER */
+  footer{ background:#2F2A24; color:rgba(255,255,255,0.75); padding:40px 0 26px; margin-top:40px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:28px; }
+  @media(max-width:760px){ .footer-grid{ grid-template-columns:1fr; } }
+  footer h4{ color:#fff; font-family:Georgia, serif; font-size:1.05rem; margin:0 0 14px; }
+  footer a{ display:block; color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.86rem; margin-bottom:8px; }
+  footer a:hover{ color:var(--dourado); }
+  .footer-bottom{ border-top:1px solid rgba(255,255,255,0.12); margin-top:28px; padding-top:20px; font-size:0.78rem; text-align:center; color:rgba(255,255,255,0.5); }
+
+  /* PÁGINA RECEITA / SOBRE */
+  .breadcrumb{ font-size:0.8rem; color:var(--texto-suave); margin:24px 0 10px; }
+  .breadcrumb a{ color:var(--terracota); text-decoration:none; }
+  .receita-cabecalho{ margin-bottom:26px; }
+  .receita-cabecalho h1{ font-size:2.3rem; margin:6px 0 10px; }
+  .receita-cabecalho .desc{ color:var(--texto-suave); max-width:680px; }
+  .receita-meta-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin:24px 0; }
+  @media(max-width:760px){ .receita-meta-grid{ grid-template-columns:repeat(2,1fr); } }
+  .meta-item{
+    background:var(--paper); border:1px solid var(--linha); border-radius:14px;
+    padding:14px; text-align:center;
+  }
+  .meta-item b{ display:block; font-size:1rem; color:var(--terracota); }
+  .meta-item small{ font-size:0.72rem; color:var(--texto-suave); text-transform:uppercase; letter-spacing:0.05em; }
+
+  .receita-corpo{ display:grid; grid-template-columns:1fr 1.6fr; gap:36px; margin-top:30px; }
+  @media(max-width:760px){ .receita-corpo{ grid-template-columns:1fr; } }
+  .ingredientes{
+    background:var(--paper); border:1px solid var(--linha); border-radius:20px;
+    padding:24px; height:fit-content;
+  }
+  .ingredientes h2{ font-size:1.3rem; margin:0 0 6px; }
+  .ingredientes .nota{ font-size:0.8rem; color:var(--texto-suave); margin:0 0 18px; }
+  .ingredientes h4{ color:var(--terracota); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; margin:18px 0 8px; }
+  .ingrediente{
+    display:flex; align-items:flex-start; gap:10px; padding:7px 0;
+    border-bottom:1px dashed var(--linha); font-size:0.92rem;
+  }
+  .ingrediente input{ margin-top:4px; accent-color:var(--terracota); }
+  .modo-preparo{ }
+  .passo{ display:flex; gap:16px; margin-bottom:22px; }
+  .passo-numero{
+    width:32px; height:32px; border-radius:50%; background:var(--terracota);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:0.95rem; flex-shrink:0;
+  }
+  .passo h4{ margin:2px 0 8px; font-size:1.05rem; }
+  .passo p{ color:var(--texto-suave); font-size:0.92rem; margin:0; }
+  .dica{
+    background:rgba(126,139,98,0.10); border-left:3px solid var(--sabia);
+    padding:12px 16px; border-radius:0 12px 12px 0; margin:10px 0 22px;
+    font-size:0.85rem; color:#55534D;
+  }
+
+  /* Bloco vídeo */
+  .video-block{
+    background:var(--paper); border:1px solid var(--linha); border-radius:20px;
+    padding:24px; margin:26px 0;
+  }
+  .video-block h3{ margin:0 0 4px; font-size:1.2rem; }
+  .video-block p{ font-size:0.85rem; color:var(--texto-suave); margin:0 0 16px; }
+  .video-placeholder{
+    background:#2F2A24; border-radius:14px; aspect-ratio:16/9;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:rgba(255,255,255,0.8); gap:10px;
+  }
+  .video-placeholder .play{
+    width:56px; height:56px; border-radius:50%; background:var(--terracota);
+    display:flex; align-items:center; justify-content:center; font-size:1.4rem;
+    box-shadow:0 6px 18px rgba(196,106,74,0.4);
+  }
+  .video-placeholder small{ font-size:0.75rem; color:rgba(255,255,255,0.55); }
+
+  /* Sobre */
+  .sobre-grid{ display:grid; grid-template-columns:1fr 1.2fr; gap:36px; align-items:start; }
+  @media(max-width:760px){ .sobre-grid{ grid-template-columns:1fr; } }
+  .sobre-foto{
+    background:linear-gradient(145deg, #EAD5BB, #C9E0D8); border-radius:24px;
+    min-height:340px; display:flex; align-items:center; justify-content:center; font-size:3rem;
+  }
+  .sobre-texto p{ color:var(--texto-suave); margin:0 0 18px; font-size:0.98rem; }
+  .sobre-texto .destak{
+    font-family:Georgia, serif; font-size:1.3rem; color:var(--terracota-escuro);
+    line-height:1.4; margin:0 0 20px;
+  }
+
+  .oculto{ display:none !important; }
+  .fade-in{ animation:fadeIn 0.35s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  .aviso-imagem{
+    font-size:0.72rem; color:var(--texto-suave); text-align:center; margin-top:8px;
+  }
+</style>
 </head>
 <body>
-  <header class="header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-icon">🍳</span>
-        <span class="logo-text">Receitas da Gabi</span>
-      </a>
-      <nav class="nav">
-        <a href="index.html" class="nav-link active">Início</a>
-        <a href="lista-compras.html" class="nav-link">🛒 Lista de Compras</a>
-      </nav>
-    </div>
-  </header>
 
-  <section class="hero">
-    <div class="container">
-      <h1 class="hero-title">Receitas feitas com carinho</h1>
-      <p class="hero-subtitle">Práticas, deliciosas e com vídeo passo a passo</p>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Busque por nome ou ingrediente (ex: frango, chocolate...)">
+<header>
+  <div class="wrap header-top">
+    <div class="logo">
+      Tem lugar na mesa
+      <small>caderno de receitas caseiras da nossa família</small>
+    </div>
+    <nav>
+      <a href="#" onclick="mostrar('home'); return false;" class="active" data-nav="home">Início</a>
+      <a href="#" onclick="mostrar('home'); return false;">Receitas</a>
+      <a href="#" onclick="mostrar('sobre'); return false;">Sobre</a>
+      <a href="#contato" onclick="mostrar('home');">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ PÁGINA HOME ============ -->
+<div id="pagina-home">
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-eyebrow">✦ receitas feitas com carinho ✦</span>
+      <h1>Bem-vinda à nossa mesa, <em>tem lugar pra você</em></h1>
+      <p>
+        Comida simples, feita com amor e do jeito que aprendemos em casa, com as
+        mãos na massa e o coração aberto. Aqui você encontra as receitas que a
+        minha mãe, a minha avó e as minhas tias me ensinaram.
+        <span class="versiculo">"Tudo o que fizerdes, fazei-o de coração, como para o Senhor."</span>
+      </p>
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primario" onclick="filtrar('todas'); mostrar('home'); return false;">↧ Ver receitas</a>
+        <a href="#" class="btn btn-secundario" onclick="mostrar('sobre'); return false;">Nossa história</a>
       </div>
     </div>
-  </section>
-
-  <section class="filters container">
-    <button class="filter-btn active" data-filter="todas">Todas</button>
-    <button class="filter-btn" data-filter="almoço">Almoço</button>
-    <button class="filter-btn" data-filter="sobremesa">Sobremesa</button>
-    <button class="filter-btn" data-filter="fit">Fit</button>
-    <button class="filter-btn" data-filter="rapido">Rápidas</button>
-  </section>
-
-  <main class="container">
-    <div id="recipesGrid" class="recipes-grid"></div>
-    <p id="noResults" class="no-results" style="display:none;">Nenhuma receita encontrada 😢</p>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p>© 2026 Receitas da Gabi · Feito com ❤️</p>
+    <div class="hero-photo">
+      <svg width="130" height="130" viewBox="0 0 100 100" fill="none" stroke="#9A6B48" stroke-width="2">
+        <circle cx="50" cy="50" r="38" fill="#E9C89B"/>
+        <path d="M18 64 Q 32 50 50 64 Q 68 78 82 64" stroke="#B0703A" fill="none"/>
+        <path d="M28 64 Q 38 56 50 64" stroke="#fff" fill="none"/>
+        <path d="M50 30 L54 42 L66 42 L57 49 L61 61 L50 54 L39 61 L43 49 L34 42 L46 42 Z" fill="#A8553A"/>
+      </svg>
     </div>
-  </footer>
+  </div>
+</div>
 
-  <script src="js/app.js"></script>
+<div class="wrap">
+  <div class="busca">
+    <input type="text" id="campo-busca" placeholder="Buscar receitas por nome ou ingrediente..." oninput="buscar()" />
+    <div class="chips">
+      <span class="chip" onclick="buscarTag('Pão caseiro')">Pão caseiro</span>
+      <span class="chip" onclick="buscarTag('Bolo de fubá')">Bolo de fubá</span>
+      <span class="chip" onclick="buscarTag('Sopa')">Sopa de legumes</span>
+      <span class="chip" onclick="buscarTag('Geleia')">Geleia caseira</span>
+    </div>
+  </div>
+</div>
+
+<section class="wrap">
+  <h2 class="section-title">O que vamos cozinhar hoje?</h2>
+  <p class="section-sub">Navegue por categoria</p>
+  <div class="grid-categorias">
+    <a href="#" class="categoria" onclick="filtrar('Pães e Bolos'); mostrar('home'); return false;">
+      <div class="icone">🥖</div>
+      <h3>Pães e Bolos</h3>
+      <span>Ver receitas →</span>
+    </a>
+    <a href="#" class="categoria" onclick="filtrar('Refeições'); mostrar('home'); return false;">
+      <div class="icone">🍗</div>
+      <h3>Refeições</h3>
+      <span>Ver receitas →</span>
+    </a>
+    <a href="#" class="categoria" onclick="filtrar('Sopas e Caldos'); mostrar('home'); return false;">
+      <div class="icone">🍲</div>
+      <h3>Sopas e Caldos</h3>
+      <span>Ver receitas →</span>
+    </a>
+    <a href="#" class="categoria" onclick="filtrar('Doces'); mostrar('home'); return false;">
+      <div class="icone">🍰</div>
+      <h3>Doces</h3>
+      <span>Ver receitas →</span>
+    </a>
+    <a href="#" class="categoria" onclick="filtrar('Conservas'); mostrar('home'); return false;">
+      <div class="icone">🍓</div>
+      <h3>Conservas</h3>
+      <span>Ver receitas →</span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">Direto do fogão</h2>
+  <p class="section-sub">Receitas da semana · <a href="#" onclick="filtrar('todas'); mostrar('home'); return false;" style="color:var(--terracota); text-decoration:none;">ver todas</a></p>
+  <div class="grid-receitas" id="grid-receitas"></div>
+</section>
+
+<section class="wrap">
+  <div class="receita-dia">
+    <div>
+      <h2>Receita do dia</h2>
+      <p style="font-family:Georgia, serif; font-size:1.25rem; color:#fff;">Sopa de legumes da roça</p>
+      <p>Legumes frescos, caldo caseiro e um toque de ervas. Uma panela só, 45 minutos e a casa inteira com cheiro de domingo.</p>
+      <div class="meta">
+        <span>45 min</span><span>6 porções</span><span>Fácil</span>
+      </div>
+      <a href="#" class="btn btn-claro" onclick="abrirReceita(3); return false;">Ver receita completa →</a>
+    </div>
+    <div class="foto">🍲</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="newsletter">
+    <h2>O caderno de receitas</h2>
+    <p>Toda semana, uma receita nova e uma dica de cozinha para você guardar.</p>
+    <form onsubmit="event.preventDefault(); alert('Cadastro registrado com carinho! 💛');">
+      <input type="email" placeholder="Seu melhor e-mail" required>
+      <button type="submit">Quero receber</button>
+    </form>
+  </div>
+</section>
+
+</div><!-- fim home -->
+
+<!-- ============ PÁGINA RECEITA ============ -->
+<div id="pagina-receita" class="wrap oculto">
+  <div class="breadcrumb">
+    <a href="#" onclick="mostrar('home'); return false;">Início</a>
+    / <span id="receita-crumbs-categoria">Pães e Bolos</span>
+    / <span id="receita-crumbs-nome">Pão caseiro macio</span>
+  </div>
+
+  <div class="receita-cabecalho fade-in">
+    <div class="card-categoria" id="receita-categoria">Pães e Bolos</div>
+    <h1 id="receita-titulo"></h1>
+    <p class="desc" id="receita-desc"></p>
+  </div>
+
+  <div class="receita-meta-grid" id="receita-meta"></div>
+
+  <div id="video-loop"></div>
+
+  <div class="receita-corpo">
+    <div class="ingredientes">
+      <h2>Ingredientes</h2>
+      <p class="nota">✓ marque o que já separou</p>
+      <div id="ingredientes-lista"></div>
+    </div>
+    <div class="modo-preparo">
+      <h2 style="font-size:1.4rem; margin:0 0 16px;">Modo de preparo</h2>
+      <p style="color:var(--texto-suave); font-size:0.9rem; margin-bottom:20px;">passo a passo, sem pressa</p>
+      <div id="passos-lista"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PÁGINA SOBRE ============ -->
+<div id="pagina-sobre" class="wrap oculto" style="padding:44px 20px;">
+  <div class="sobre-grid">
+    <div class="sobre-foto">🍞</div>
+    <div class="sobre-texto">
+      <h1 style="font-size:2.2rem; margin:0 0 16px;">Sobre a nossa mesa</h1>
+      <p class="destak">"Cozinhar, para mim, é um ato de adoração."</p>
+      <p>
+        Cresci vendo mulheres da minha família transformarem farinha, tempero e fogo
+        em abraços. Minha mãe, minha avó e minhas tias me ensinaram que comida feita
+        com amor não alimenta só o corpo — alimenta a alma e une pessoas.
+      </p>
+      <p>
+        Tudo o que está aqui nasce dessa herança: receitas antigas, guardadas e
+        servidas de coração aberto. E tudo é feito para a glória de Deus, porque Ele
+        é o Autor de tudo o que é bom — inclusive de uma mesa cheia e de um riso entre
+        quem a gente ama.
+      </p>
+      <p>
+        Sente-se. Pegue uma receita. E traga quem você ama para a mesa. 💛
+      </p>
+      <div style="margin-top:22px;">
+        <a href="#" class="btn btn-primario" onclick="mostrar('home'); return false;">← Voltar às receitas</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="contato">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>Tem lugar na mesa</h4>
+      <p style="font-size:0.86rem; color:rgba(255,255,255,0.7); max-width:300px;">
+        Receitas simples, de família, com ingredientes claros e passo a passo para fazer com calma.
+      </p>
+    </div>
+    <div>
+      <h4>Receitas</h4>
+      <a href="#" onclick="filtrar('Pães e Bolos'); mostrar('home'); return false;">Pães e Bolos</a>
+      <a href="#" onclick="filtrar('Refeições'); mostrar('home'); return false;">Refeições</a>
+      <a href="#" onclick="filtrar('Doces'); mostrar('home'); return false;">Doces</a>
+      <a href="#" onclick="filtrar('Conservas'); mostrar('home'); return false;">Conservas</a>
+    </div>
+    <div>
+      <h4>O site</h4>
+      <a href="#" onclick="mostrar('sobre'); return false;">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Tem lugar na mesa · Todos os direitos reservados.
+  </div>
+</footer>
+
+<script>
+  const receitas = [
+    {
+      id:1, nome:"Torta de Frango", categoria:"Refeições",
+      desc:"Torta prática e cremosa com frango desfiado, milho e muçarela. Feita na hora, reúne todo mundo à mesa.",
+      tempo:"45 min", rende:"6 porções", nivel:"Média", emoji:"🥧",
+      temVideo:false,
+      preparo:[
+        {titulo:"Misture os líquidos", texto:"Em uma tigela, misture bem os ovos com o creme de ricota até ficar homogêneo.", dica:""},
+        {titulo:"Junte os secos e o recheio", texto:"Adicione a tapioca, o milho (e o palmito, se desejar). Misture bem. Acrescente o frango desfiado e os temperos a gosto.", dica:""},
+        {titulo:"Finalize a massa", texto:"Adicione o fermento por último e misture delicadamente.", dica:""},
+        {titulo:"Asse", texto:"Transfira para uma forma untada, finalize com parmesão e muçarela e asse em forno preaquecido a 180 °C até firmar e dourar. O tempo pode variar conforme a forma e o forno.", dica:"Dica da cozinha: o palito deve sair limpo quando estiver no ponto."}
+      ],
+      ingredientes:[
+        {grupo:"Massa e recheio", itens:["4 ovos","200 g de creme de ricota light","100 g de tapioca","1 lata de milho","300 g de frango desfiado","Palmito a gosto (opcional)","Temperos a gosto","10 g de fermento químico","30 g de parmesão ralado","100 g de muçarela ralada"]}
+      ],
+      dicas:[
+        "Quer um toque especial? Acrescente palmito picado ao recheio.",
+        "Sirva quente, com uma salada verde simples ao lado."
+      ]
+    },
+    {
+      id:2, nome:"Bolo de Fubá com Erva-Doce", categoria:"Doces",
+      desc:"O clássico bolo de fubá com o perfume da erva-doce. Perfeito para o café coado da tarde.",
+      tempo:"40 min", rende:"10 fatias", nivel:"Fácil", emoji:"🍰",
+      temVideo:false,
+      preparo:[
+        {titulo:"Bata os líquidos", texto:"Bata no liquidificador os ovos, o leite e o óleo.", dica:""},
+        {titulo:"Junte os secos", texto:"Acrescente o fubá, a farinha e o açúcar e bata até obter uma massa homogênea.", dica:""},
+        {titulo:"Finalize", texto:"Misture delicadamente a erva-doce e o fermento com uma colher. Despeje em forma untada e leve ao forno preaquecido a 160 °C por cerca de 30 minutos, até dourar.", dica:"Teste do palito: se sair limpo, está pronto."}
+      ],
+      ingredientes:[
+        {grupo:"Massa", itens:["3 ovos","1 xícara (chá) de leite","1/2 xícara (chá) de óleo","1 xícara (chá) de fubá branco","1 xícara (chá) de farinha de trigo","2 xícaras (chá) de açúcar","1 colher (sopa) de fermento químico","1 colher (chá) de erva-doce"]}
+      ],
+      dicas:[
+        "Sirva morno com café coado — como na casa de vó.",
+        "Para um sabor ainda mais acolhedor, polvilhe canela por cima."
+      ]
+    },
+    {
+      id:3, nome:"Cuscuz Nordestino Completo", categoria:"Refeições",
+      desc:"Cuscuz de milho com linguiça, bacon, couve e ovos cozidos. Um prato completo que abraça.",
+      tempo:"40 min", rende:"6 porções", nivel:"Média", emoji:"🍲",
+      temVideo:false,
+      preparo:[
+        {titulo:"Prepare o cuscuz", texto:"Hidrate o flocão com água e um pouco de sal. Cozinhe na cuscuzeira até ficar macio e reserve.", dica:""},
+        {titulo:"Doure as carnes", texto:"Doure as linguicinhas fatiadas e o bacon em pedaços pequenos. Retire e reserve.", dica:""},
+        {titulo:"Refogue os temperos", texto:"Na mesma frigideira, aproveitando a gordura, refogue a cebola picada e o alho até dourarem. Acrescente a couve picada e a cenoura ralada. Refogue até murcharem.", dica:""},
+        {titulo:"Monte o prato", texto:"Adicione o cuscuz cozido, a linguiça e o bacon reservados. Ajuste o sal e os temperos. Desligue o fogo, acrescente os ovos cozidos picados e misture. Sirva.", dica:"Cheiro-verde fresco por cima dá o toque final."}
+      ],
+      ingredientes:[
+        {grupo:"Base", itens:["4 ovos cozidos","2 linguicinhas finas","1 pedaço de bacon","2 xícaras (chá) de flocão de milho","Água para hidratar","1 cenoura ralada","1 maço de couve-manteiga"]},
+        {grupo:"Temperos", itens:["1 cebola","4 dentes de alho","Páprica, cominho e pimenta-do-reino a gosto","Coentro, salsinha ou cheiro-verde a gosto","Sal a gosto"]}
+      ],
+      dicas:[
+        "Fica delicioso como prato principal ou acompanhamento.",
+        "Pode ser servido no almoço de domingo, reunindo a família inteira."
+      ]
+    },
+    {
+      id:4, nome:"Pão de Queijo Caseiro", categoria:"Pães e Bolos",
+      desc:"Aquele pão de queijo quentinho, casquinha crocante e miolo macio. Receita da família.",
+      tempo:"45 min", rende:"40 unidades", nivel:"Média", emoji:"🧀",
+      temVideo:false,
+      preparo:[
+        {titulo:"Ferva o líquido", texto:"Em uma panela, aqueça a água, o leite, o óleo, o sal e a manteiga até levantar fervura.", dica:""},
+        {titulo:"Escalde o polvilho", texto:"Coloque o polvilho em uma vasilha grande e despeje a mistura quente por cima. Misture bem e espere amornar.", dica:""},
+        {titulo:"Finalize a massa", texto:"Acrescente os ovos e o queijo ralado e misture até incorporar. Se a massa ficar muito mole, adicione mais polvilho aos poucos, até o ponto de enrolar.", dica:""},
+        {titulo:"Modele e asse", texto:"Modele os pães de queijo, coloque em uma assadeira e asse em forno preaquecido a 180 °C até crescerem e dourarem.", dica:"Dica da cozinha: a massa fica perfeita quando não gruda nas mãos."}
+      ],
+      ingredientes:[
+        {grupo:"Massa", itens:["1 copo de água","1 copo de leite","1 copo de óleo","1 colher (chá) de sal","1 colher (sopa) de manteiga","500 g de polvilho azedo","3 ovos","1 prato grande de queijo ralado","Polvilho extra, se necessário"]}
+      ],
+      dicas:[
+        "Congele os pães de queijo crus: asse direto do congelador quando quiser.",
+        "O queijo ralado forte (como meia cura) deixa o sabor mais marcante."
+      ]
+    },
+    {
+      id:5, nome:"Biscoito de Polvilho Assado", categoria:"Pães e Bolos",
+      desc:"Biscoito de polvilho azedo crocante por fora e macio por dentro. Puro afeto de cozinha mineira.",
+      tempo:"45 min", rende:"45 unidades", nivel:"Média", emoji:"🥨",
+      temVideo:false,
+      preparo:[
+        {titulo:"Ferva o líquido", texto:"Em uma panela, aqueça a água, o leite, o óleo, o sal e a manteiga até levantar fervura.", dica:""},
+        {titulo:"Escalde o polvilho", texto:"Coloque o polvilho em uma vasilha grande e despeje a mistura quente por cima. Misture bem e espere amornar.", dica:""},
+        {titulo:"Finalize a massa", texto:"Acrescente os ovos e o queijo ralado e misture até ficar homogêneo. Se a massa ficar muito firme, adicione mais 1 ovo.", dica:""},
+        {titulo:"Modele e asse", texto:"Modele os biscoitos, disponha em uma assadeira e asse em forno preaquecido a 180 °C até crescerem e dourarem levemente.", dica:"Não asse demais para não ressecar."}
+      ],
+      ingredientes:[
+        {grupo:"Massa", itens:["1 copo de água","1 copo de leite","1 copo de óleo","1 colher (chá) de sal","1 colher (sopa) de manteiga","500 g de polvilho azedo","3 ovos (pode ser mais 1)","1 pires pequeno de queijo ralado"]}
+      ],
+      dicas:[
+        "Guarde em pote fechado para manter a crocância.",
+        "Biscoitos caseiros duram bem e somem rápido na mesa do café."
+      ]
+    },
+    {
+      id:6, nome:"Broa de Fubá da Vovó", categoria:"Doces",
+      desc:"Broa caseira, macia e aromática com erva-doce. O cheiro dela toma a casa inteira.",
+      tempo:"50 min", rende:"12 pedaços", nivel:"Fácil", emoji:"🌽",
+      temVideo:false,
+      preparo:[
+        {titulo:"Creme da base", texto:"Bata no liquidificador os ovos, o óleo, o açúcar e a manteiga até formar um creme.", dica:""},
+        {titulo:"Junte os secos", texto:"Acrescente o leite azedo, a farinha de trigo e o fubá. Bata novamente até a massa ficar uniforme.", dica:"Dica da cozinha: para o leite azedo rápido, misture 1½ xícara de leite com 1½ colher (sopa) de limão ou vinagre e aguarde 5 a 10 minutos."},
+        {titulo:"Finalize", texto:"Adicione o fermento e a erva-doce e misture delicadamente. Despeje em uma forma grande untada. Asse em forno preaquecido a 180 °C por cerca de 40 minutos, até dourar.", dica:"Teste do palito: se sair limpo, está pronta."}
+      ],
+      ingredientes:[
+        {grupo:"Massa", itens:["3 ovos","1½ xícara (chá) de óleo","1½ xícara (chá) de açúcar","1 colher (sopa) bem cheia de manteiga","1½ xícara (chá) de leite azedo","1 xícara (chá) de farinha de trigo (até 2 se precisar)","2 xícaras (chá) de fubá","1 colher (sopa) de fermento químico","1 colher (sopa) de erva-doce"]}
+      ],
+      dicas:[
+        "Segurança alimentar: não deixe leite comum azedar fora da geladeira. Use o leite fermentado ou a substituição rápida com limão.",
+        "A broa fica deliciosa com café ou chá da tarde."
+      ]
+    },
+    {
+      id:7, nome:"Broinha de Fubá na Misteira", categoria:"Doces",
+      desc:"Broinha rápida de fubá, crocante por fora e quentinha por dentro. Feita na misteira em minutos.",
+      tempo:"10 min", rende:"1 porção", nivel:"Fácil", emoji:"🧇",
+      temVideo:false,
+      preparo:[
+        {titulo:"Misture a massa", texto:"Misture o ovo, o fubá, o adoçante (ou açúcar) e o leite até formar uma massa homogênea. Acrescente o fermento e misture delicadamente.", dica:""},
+        {titulo:"Monte na misteira", texto:"Despeje a massa na misteira/sanduicheira levemente untada. Acrescente a fatia de queijo ou as tiras de goiabada.", dica:""},
+        {titulo:"Asse", texto:"Feche e asse até dourar. Sirva quente.", dica:"Versão doce com goiabada ou salgada com queijo — os dois são uma delícia."}
+      ],
+      ingredientes:[
+        {grupo:"Massa", itens:["1 ovo","3 colheres (sopa) de fubá","Gotas de adoçante a gosto ou 1/2 colher (sopa) de açúcar","1 colher (sopa) de leite","1 pitada de fermento químico","1 fatia de queijo ou tiras de goiabada"]}
+      ],
+      dicas:[
+        "Uma receita de poucos minutos, perfeita para a lancheira dos pequenos.",
+        "Feita na hora, fica muito melhor — sirva quentinha."
+      ]
+    },
+    {
+      id:8, nome:"Mingau de Milho Verde", categoria:"Sopas e Caldos",
+      desc:"Mingau cremoso de milho verde, quentinho e com canela. Aconchego em forma de tigela.",
+      tempo:"30 min", rende:"5 porções", nivel:"Fácil", emoji:"🥣",
+      temVideo:false,
+      preparo:[
+        {titulo:"Debulhe e bata", texto:"Debulhe as espigas, retirando os grãos. Bata no liquidificador os grãos com o leite e o açúcar, cerca de duas espigas por vez, para não sobrecarregar o aparelho.", dica:""},
+        {titulo:"Cozinhe", texto:"Se preferir um mingau mais liso, coe a mistura. Despeje em uma panela e cozinhe em fogo médio, mexendo sempre, até ferver e engrossar.", dica:""},
+        {titulo:"Finalize", texto:"Quando começar a borbulhar, prove e ajuste o açúcar. Desligue o fogo, sirva e finalize com canela e leite em pó, se desejar.", dica:"Leite preparado com leite em pó deixa o sabor mais intenso."}
+      ],
+      ingredientes:[
+        {grupo:"Base", itens:["4 espigas maduras de milho","2 a 3 copos de leite","1 xícara (chá) de açúcar","Canela em pó para decorar","Leite em pó para finalizar (opcional)"]}
+      ],
+      dicas:[
+        "Sirva nas noites mais fresquinhas, quentinho e com canela.",
+        "Vira um abraço em forma de comida — como deve ser."
+      ]
+    },
+    {
+      id:9, nome:"Pão de Milho Caseiro", categoria:"Pães e Bolos",
+      desc:"Pão fofinho com milho verde na massa. Dourado, macio e com aquele cheirinho de casa.",
+      tempo:"2 h", rende:"15 fatias", nivel:"Média", emoji:"🍞",
+      temVideo:false,
+      preparo:[
+        {titulo:"Bata o milho", texto:"Bata no liquidificador o milho, o leite, os ovos, a manteiga e o açúcar até obter uma mistura homogênea.", dica:""},
+        {titulo:"Faça a massa", texto:"Transfira para uma tigela e acrescente o fermento biológico, o fubá e o sal. Misture. Adicione a farinha aos poucos, até formar uma massa homogênea e macia. Sove até ficar elástica.", dica:""},
+        {titulo:"Deixe crescer", texto:"Cubra e deixe descansar até dobrar de volume, aproximadamente 40 a 60 minutos. Modele os pães ou coloque a massa em forma untada. Deixe crescer novamente.", dica:""},
+        {titulo:"Asse", texto:"Asse em forno preaquecido a 180 °C por cerca de 35 a 40 minutos, até dourar.", dica:"Espere amornar antes de fatiar para o miolo não embolar."}
+      ],
+      ingredientes:[
+        {grupo:"Massa", itens:["1½ colher (sopa) de fermento biológico seco (15 g)","1 lata de milho verde em conserva, sem a água (200 g)","4 colheres (sopa) de açúcar","1/2 xícara (chá) de leite (120 ml)","3 ovos","1/2 xícara (chá) de manteiga (100 g)","1/2 xícara (chá) de fubá (60 g)","1 colher (café) de sal (3 g)","4 xícaras (chá) de farinha de trigo (550 g)"]}
+      ],
+      dicas:[
+        "Sirva morninho, com manteiga derretendo por cima.",
+        "Perfeito para o café da manhã de domingo, reunindo a família."
+      ]
+    }
+  ];
+
+  // Estado
+  let filtroAtual = 'todas';
+
+  function mostrar(pagina){
+    ['home','receita','sobre'].forEach(p => {
+      document.getElementById('pagina-'+p).classList.toggle('oculto', p!==pagina);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+    // atualiza nav ativo
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    if(pagina==='home') document.querySelector('nav a[data-nav="home"]').classList.add('active');
+  }
+
+  function renderizarReceitas(lista = receitas){
+    const grid = document.getElementById('grid-receitas');
+    grid.innerHTML = lista.map(r => `
+      <a href="#" class="card-receita" onclick="abrirReceita(${r.id}); return false;">
+        <div class="card-foto">${r.emoji}</div>
+        <div class="card-body">
+          <p class="card-categoria">${r.categoria}</p>
+          <h3 class="card-titulo">${r.nome}</h3>
+          <p class="card-desc">${r.desc}</p>
+          <div class="card-meta">
+            <span>⏱ ${r.tempo}</span>
+            <span>🍽 ${r.rende}</span>
+            <span>📊 ${r.nivel}</span>
+          </div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  function filtrar(categoria){
+    filtroAtual = categoria;
+    const lista = categoria==='todas' ? receitas : receitas.filter(r => r.categoria===categoria);
+    renderizarReceitas(lista);
+  }
+
+  function buscar(){
+    const termo = document.getElementById('campo-busca').value.toLowerCase().trim();
+    const lista = receitas.filter(r =>
+      r.nome.toLowerCase().includes(termo) ||
+      r.desc.toLowerCase().includes(termo) ||
+      r.categoria.toLowerCase().includes(termo)
+    );
+    renderizarReceitas(lista);
+  }
+
+  function buscarTag(tag){
+    document.getElementById('campo-busca').value = tag;
+    buscar();
+    mostrar('home');
+  }
+
+  function abrirReceita(id){
+    const r = receitas.find(x => x.id===id);
+    if(!r) return;
+    document.getElementById('receita-crumbs-categoria').textContent = r.categoria;
+    document.getElementById('receita-crumbs-nome').textContent = r.nome;
+    document.getElementById('receita-categoria').textContent = r.categoria;
+    document.getElementById('receita-titulo').textContent = r.nome;
+    document.getElementById('receita-desc').textContent = r.desc;
+
+    document.getElementById('receita-meta').innerHTML = `
+      <div class="meta-item"><b>${r.tempo}</b><small>Tempo</small></div>
+      <div class="meta-item"><b>${r.rende}</b><small>Rende</small></div>
+      <div class="meta-item"><b>${r.nivel}</b><small>Nível</small></div>
+      <div class="meta-item"><b>${r.preparo.length}</b><small>Passos</small></div>
+      <div class="meta-item"><b>★</b><small>Salvar</small></div>
+    `;
+
+    document.getElementById('ingredientes-lista').innerHTML = r.ingredientes.map(g => `
+      <h4>${g.grupo}</h4>
+      ${g.itens.map(item => `
+        <label class="ingrediente">
+          <input type="checkbox" onchange="this.parentElement.style.opacity = this.checked ? 0.45 : 1">
+          <span>${item}</span>
+        </label>
+      `).join('')}
+    `).join('');
+
+    document.getElementById('passos-lista').innerHTML = r.preparo.map((p,i) => `
+      <div class="passo">
+        <div class="passo-numero">${i+1}</div>
+        <div>
+          <h4>${p.titulo}</h4>
+          <p>${p.texto}</p>
+          ${p.dica ? `<div class="dica">${p.dica}</div>` : ''}
+        </div>
+      </div>
+    `).join('') + r.dicas.map(d => `<div class="dica">✨ ${d}</div>`).join('');
+
+    // Bloco de vídeo
+    const videoLoop = document.getElementById('video-loop');
+    if(r.temVideo){
+      videoLoop.innerHTML = `
+        <div class="video-block">
+          <h3>Assista o passo a passo no vídeo</h3>
+          <p>Coloque aqui o link do seu vídeo do YouTube para esta receita.</p>
+          <div class="video-placeholder">
+            <div class="play">▶</div>
+            <strong style="color:#fff;">Vídeo do YouTube</strong>
+            <small>Substitua por &lt;iframe&gt; com o ID do seu vídeo</small>
+          </div>
+        </div>
+      `;
+    } else {
+      videoLoop.innerHTML = '';
+    }
+
+    mostrar('receita');
+  }
+
+  // Inicializa
+  renderizarReceitas(receitas);
+</script>
+
 </body>
 </html>
